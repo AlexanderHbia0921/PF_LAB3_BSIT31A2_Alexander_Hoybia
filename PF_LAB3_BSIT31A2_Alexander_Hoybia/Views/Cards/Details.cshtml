@@ -1,0 +1,117 @@
+@model PF_LAB3_BSIT31A2_Alexander_Hoybia.Models.Card
+
+@{
+    ViewData["Title"] = "Card Details";
+}
+
+<div class="cards-container">
+    <h1 class="page-title">@ViewData["Title"]</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-4 col-md-6">
+            <!-- Large Greed Island Card Display -->
+            <div class="greed-card rarity-@(Model.Rarity?.ToLower() ?? "common")" style="transform: scale(1.2); margin: 40px auto;">
+                <!-- Card Header -->
+                <div class="card-header">
+                    <div class="card-number">@Model.CardNumber.ToString("D2")</div>
+                    <div class="card-title-header">@(Model.Name ?? "Unnamed Card")</div>
+                    <div class="card-type">@(Model.Type ?? "SS-")</div>
+                </div>
+
+                <!-- Card Image -->
+                <div class="card-image-container">
+                    <img src="@(!string.IsNullOrEmpty(Model.CharacterImage) ? Model.CharacterImage : "https://via.placeholder.com/250x200/4a6fa5/ffffff?text=No+Image")" 
+                         class="card-image" 
+                         alt="@Model.Name" />
+                </div>
+
+                <!-- Card Description -->
+                <div class="card-description">
+                    @if (!string.IsNullOrEmpty(Model.Effect))
+                    {
+                        <div class="effect-text">@Model.Effect</div>
+                    }
+                    else if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <div class="effect-text">@Model.Description</div>
+                    }
+                    else
+                    {
+                        <div class="effect-text">This card has mysterious powers yet to be discovered.</div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.UsageLimit))
+                    {
+                        <div class="usage-limit">@Model.UsageLimit</div>
+                    }
+                    else
+                    {
+                        <div class="usage-limit">Single use only</div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Information Panel -->
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg border-0 mb-4" style="background: linear-gradient(135deg, #ffffff, #f8fafc); border: 2px solid #e2e8f0 !important; border-radius: 15px;">
+                <div class="card-body p-4">
+                    <h4 class="card-title text-center mb-4" style="font-family: 'Poppins', sans-serif; color: #1e293b; font-size: 1.8rem; font-weight: 600;">Card Information</h4>
+                    <hr style="border: 1px solid #e2e8f0;" />
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <strong style="font-family: 'Cinzel', serif; color: #2c1810;">Card Number:</strong><br>
+                            <span style="font-family: 'Cinzel', serif; font-size: 1.1rem;">@Model.CardNumber</span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <strong style="font-family: 'Cinzel', serif; color: #2c1810;">Type:</strong><br>
+                            <span style="font-family: 'Cinzel', serif; font-size: 1.1rem;">@(Model.Type ?? "Unknown")</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <strong style="font-family: 'Cinzel', serif; color: #2c1810;">Name:</strong><br>
+                            <span style="font-family: 'Cinzel', serif; font-size: 1.1rem;">@(Model.Name ?? "Unnamed Card")</span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <strong style="font-family: 'Cinzel', serif; color: #2c1810;">Rarity:</strong><br>
+                            <span style="font-family: 'Cinzel', serif; font-size: 1.1rem; text-transform: capitalize;">@(Model.Rarity ?? "Common")</span>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <div class="mb-3">
+                            <strong style="font-family: 'Cinzel', serif; color: #2c1810;">Description:</strong><br>
+                            <span style="font-family: 'Cinzel', serif; line-height: 1.5;">@Model.Description</span>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.Effect))
+                    {
+                        <div class="mb-3">
+                            <strong style="font-family: 'Cinzel', serif; color: #2c1810;">Effect:</strong><br>
+                            <span style="font-family: 'Cinzel', serif; line-height: 1.5;">@Model.Effect</span>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.UsageLimit))
+                    {
+                        <div class="mb-3">
+                            <strong style="font-family: 'Cinzel', serif; color: #2c1810;">Usage Limit:</strong><br>
+                            <span style="font-family: 'Cinzel', serif; font-style: italic;">@Model.UsageLimit</span>
+                        </div>
+                    }
+
+                    <hr style="border: 1px solid #8b7355;" />
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-secondary px-4 py-2" style="font-family: 'Inter', sans-serif; font-weight: 500; background: #64748b; border: 1px solid #64748b; color: #ffffff;">Back to Collection</a>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary px-4 py-2" style="font-family: 'Inter', sans-serif; font-weight: 600;">Edit Card</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

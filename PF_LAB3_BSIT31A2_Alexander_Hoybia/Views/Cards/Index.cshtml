@@ -1,0 +1,83 @@
+@model IEnumerable<PF_LAB3_BSIT31A2_Alexander_Hoybia.Models.Card>
+
+@{
+    ViewData["Title"] = "Greed Island Cards";
+}
+
+<div class="cards-container">
+    <h1 class="page-title">@ViewData["Title"]</h1>
+
+    <div class="text-center mb-5">
+        <a class="btn btn-primary btn-lg" asp-action="Create">Create New Card</a>
+    </div>
+
+    <div class="cards-grid">
+        @foreach (var card in Model)
+        {
+            <div class="greed-card rarity-@(card.Rarity?.ToLower() ?? "common")" data-card-id="@card.Id">
+                <!-- Card Header -->
+                <div class="card-header">
+                    <div class="card-number">@card.CardNumber.ToString("D2")</div>
+                    <div class="card-title-header">@(card.Name ?? "Unnamed Card")</div>
+                    <div class="card-type">@(card.Type ?? "SS-")</div>
+                </div>
+
+                <!-- Card Image -->
+                <div class="card-image-container">
+                    <img src="@(!string.IsNullOrEmpty(card.CharacterImage) ? card.CharacterImage : "https://via.placeholder.com/250x200/4a6fa5/ffffff?text=No+Image")" 
+                         class="card-image" 
+                         alt="@card.Name" />
+                </div>
+
+                <!-- Card Description -->
+                <div class="card-description">
+                    @if (!string.IsNullOrEmpty(card.Effect))
+                    {
+                        <div class="effect-text">@card.Effect</div>
+                    }
+                    else if (!string.IsNullOrEmpty(card.Description))
+                    {
+                        <div class="effect-text">@card.Description</div>
+                    }
+                    else
+                    {
+                        <div class="effect-text">This card has mysterious powers yet to be discovered.</div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(card.UsageLimit))
+                    {
+                        <div class="usage-limit">@card.UsageLimit</div>
+                    }
+                    else
+                    {
+                        <div class="usage-limit">Single use only</div>
+                    }
+                </div>
+
+                <!-- Action Buttons (visible on hover) -->
+                <div class="card-actions">
+                    <a asp-action="Edit" asp-route-id="@card.Id" class="btn btn-greed" title="Edit Card">Edit</a>
+                    <a asp-action="Details" asp-route-id="@card.Id" class="btn btn-greed" title="View Details">View</a>
+                    <a asp-action="Delete" asp-route-id="@card.Id" class="btn btn-greed" title="Delete Card">Delete</a>
+                </div>
+                
+                <!-- Alternative Always-Visible Buttons for mobile/accessibility -->
+                <div class="card-actions-mobile">
+                    <div class="btn-group" role="group">
+                        <a asp-action="Details" asp-route-id="@card.Id" class="btn btn-sm" style="background: linear-gradient(135deg, #3730a3, #1e3a8a); color: #fef3c7; border: 2px solid #92400e; font-size: 0.7rem; padding: 4px 6px; border-radius: 6px; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">👁️</a>
+                        <a asp-action="Edit" asp-route-id="@card.Id" class="btn btn-sm" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #451a03; border: 2px solid #92400e; font-size: 0.7rem; padding: 4px 6px; border-radius: 6px; text-shadow: 0 1px 2px rgba(255,255,255,0.5);">✏️</a>
+                        <a asp-action="Delete" asp-route-id="@card.Id" class="btn btn-sm" style="background: linear-gradient(135deg, #dc2626, #991b1b); color: #fef3c7; border: 2px solid #92400e; font-size: 0.7rem; padding: 4px 6px; border-radius: 6px; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">🗑️</a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="text-center" style="grid-column: 1 / -1; color: #64748b; font-family: 'Inter', sans-serif; font-size: 1.2rem; margin-top: 50px;">
+                <p>No cards have been created yet.</p>
+                <p>Start building your collection!</p>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,98 @@
+@model PF_LAB3_BSIT31A2_Alexander_Hoybia.Models.Card
+
+@{
+    ViewData["Title"] = "Delete Card";
+}
+
+<div class="cards-container">
+    <h1 class="page-title" style="color: #dc2626;">⚠️ @ViewData["Title"]</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-4 col-md-6">
+            <!-- Card to be deleted -->
+            <div class="greed-card rarity-@(Model.Rarity?.ToLower() ?? "common")" style="transform: scale(1.1); margin: 40px auto; filter: grayscale(0.3);">
+                <!-- Card Header -->
+                <div class="card-header">
+                    <div class="card-number">@Model.CardNumber.ToString("D2")</div>
+                    <div class="card-title-header">@(Model.Name ?? "Unnamed Card")</div>
+                    <div class="card-type">@(Model.Type ?? "SS-")</div>
+                </div>
+
+                <!-- Card Image -->
+                <div class="card-image-container">
+                    <img src="@(!string.IsNullOrEmpty(Model.CharacterImage) ? Model.CharacterImage : "https://via.placeholder.com/250x200/4a6fa5/ffffff?text=No+Image")" 
+                         class="card-image" 
+                         alt="@Model.Name" />
+                </div>
+
+                <!-- Card Description -->
+                <div class="card-description">
+                    @if (!string.IsNullOrEmpty(Model.Effect))
+                    {
+                        <div class="effect-text">@Model.Effect</div>
+                    }
+                    else if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <div class="effect-text">@Model.Description</div>
+                    }
+                    else
+                    {
+                        <div class="effect-text">This card has mysterious powers yet to be discovered.</div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.UsageLimit))
+                    {
+                        <div class="usage-limit">@Model.UsageLimit</div>
+                    }
+                    else
+                    {
+                        <div class="usage-limit">Single use only</div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation Panel -->
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg border-0 mb-4" style="background: linear-gradient(135deg, #f8f4e6, #e8dcc0); border: 3px solid #dc2626 !important; border-radius: 15px;">
+                <div class="card-body p-4">
+                    <h4 class="card-title text-center mb-4" style="font-family: 'Cinzel Decorative', cursive; color: #dc2626; font-size: 1.8rem;">⚠️ Confirm Deletion</h4>
+                    <hr style="border: 2px solid #dc2626;" />
+                    
+                    <p style="font-family: 'Cinzel', serif; color: #2c1810; font-size: 1.1rem; text-align: center; margin-bottom: 30px;">
+                        Are you sure you want to permanently remove this card from your collection?
+                    </p>
+                    
+                    <div class="mb-3 p-3" style="background: linear-gradient(135deg, #d4c4a0, #c9a96e); border: 2px solid #2c1810; border-radius: 8px;">
+                        <strong style="font-family: 'Cinzel', serif; color: #2c1810;">Card Details:</strong><br>
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <small style="font-family: 'Cinzel', serif; color: #2c1810;"><strong>Number:</strong> @Model.CardNumber</small><br>
+                                <small style="font-family: 'Cinzel', serif; color: #2c1810;"><strong>Name:</strong> @(Model.Name ?? "Unnamed")</small>
+                            </div>
+                            <div class="col-6">
+                                <small style="font-family: 'Cinzel', serif; color: #2c1810;"><strong>Type:</strong> @(Model.Type ?? "Unknown")</small><br>
+                                <small style="font-family: 'Cinzel', serif; color: #2c1810;"><strong>Rarity:</strong> @(Model.Rarity ?? "Common")</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert" style="background-color: #f8d7da; border: 2px solid #dc2626; border-radius: 8px; color: #721c24; font-family: 'Cinzel', serif;">
+                        <strong>Warning:</strong> This action cannot be undone. The card will be permanently removed from your collection.
+                    </div>
+
+                    <hr style="border: 1px solid #dc2626;" />
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-secondary px-4 py-2" style="font-family: 'Cinzel', serif; font-weight: 600; background: linear-gradient(135deg, #8b7355, #c9a96e); border: 2px solid #2c1810; color: #2c1810;">Cancel</a>
+                        <form asp-action="Delete" style="display: inline;">
+                            <input type="hidden" asp-for="Id" />
+                            <input type="submit" value="Delete Forever" class="btn px-4 py-2" 
+                                   style="font-family: 'Cinzel', serif; font-weight: 600; background: linear-gradient(135deg, #dc2626, #991b1b); border: 2px solid #2c1810; color: white;" 
+                                   onclick="return confirm('Are you absolutely sure? This card will be destroyed forever!')" />
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
